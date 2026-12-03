@@ -266,6 +266,19 @@ koji_hub_plugin_message_item_limit: 100
 koji_hub_plugin_message_string_limit: 51200
 
 
+# 'message' plugin is just a temporary table in koji-hub db and api layer (needs 'message' permission to consume it)
+# while itself message plugin is agnostic we have to also have a consumer and if target is kafka we have to define it here
+koji_hub_kafka: False
+koji_hub_kafka_keytab: "{{ koji_admin_keytab }}"
+koji_hub_kafka_principal: "{{ koji_admin_principal }}"
+koji_hub_kafka_servers:
+  - server1:9096
+  - server2:9096
+koji_hub_kafka_username: 
+koji_hub_kafka_password:
+koji_hub_kafka_topic_prefix: eng.streamkoji
+
+
 # Zabbix/monitoring part
 kojihub_zabbix_templates:
   - Template CentOS Koji Hub

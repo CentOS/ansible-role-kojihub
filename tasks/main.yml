@@ -158,3 +158,8 @@
   when: kojihub_gc_enabled
   tags:
     - koji-gc
+
+- include_tasks: koji-kafka.yml
+  when: koji_hub_kafka
+  tags:
+    - koji-kafka

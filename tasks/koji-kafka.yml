@@ -1,0 +1,32 @@
+- block:
+    - name: Ensuring we have neede pkgs installed for kafka
+      yum:
+        name: "{{ item }}"
+        state: latest
+      with_items: 
+        - koji-kafka
+        - python3-kafka
+    
+    - name: Configure koji-kafka
+      template:
+        src: koji-kafka/koji-kafka.yaml.j2
+        dest: /etc/koji-kafka/koji-kafka.yaml
+      notify:
+        - restart_koji_kafka
+
+    - name: Copy keytab for koji kafka user
+      copy:
+        src: "{{ pkistore }}/koji/{{ koji_hub_kafka_keytab }}"
+        dest: "/etc/koji-kafka/{{ koji_hub_kafka_keytab }}"
+        mode: 0644
+
+    - name: Enabling koji-kafka service
+      service:
+        name: koji-kafka
+        enabled: True
+        state: started
+      notify:
+        - restart_koji_kafka
+
+  tags:
+    - koji-kafka

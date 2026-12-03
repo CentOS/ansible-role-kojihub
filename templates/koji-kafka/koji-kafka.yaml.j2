@@ -1,0 +1,18 @@
+koji:
+  authtype: kerberos
+  exclusive: false
+  keytab: /etc/koji-kafka/{{ koji_hub_kafka_keytab }}
+  principal: {{ koji_hub_kafka_principal }}
+  server: {{ koji_hub_url }}
+producer:
+  bootstrap_servers:
+{% for host in koji_hub_kafka_servers %}
+  - {{ host }}
+{% endfor %}
+  sasl_mechanism: SCRAM-SHA-512
+  sasl_plain_username: {{ koji_hub_kafka_username }}
+  sasl_plain_password: {{ koji_hub_kafka_password }}
+  security_protocol: SASL_SSL
+service:
+  log_level: WARNING
+  topic_prefix: {{ koji_hub_kafka_topic_prefix }}

@@ -8,3 +8,8 @@
   service:
     name: httpd
     state: restarted
+
+- name: restart_koji_kafka
+  service:
+    name: koji-kafka
+    state: restarted
