@@ -104,3 +104,11 @@ LockOut = True
 ## OfflineMessage as the fault string).
 ## If LockOut is True, the server will report a ServerOffline fault for all non-admin
 ## requests.
+
+{% if 'message' in koji_hub_plugins_list %}
+# see https://koji.readthedocs.io/en/latest/plugins.html#message-queue for values
+[plugin.message]
+max_age = {{ koji_hub_plugin_message_max_age }}
+item_limit = {{ koji_hub_plugin_message_item_limit }}
+string_limit = {{ koji_hub_plugin_message_string_limit }}
+{% endif %}

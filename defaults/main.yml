@@ -236,7 +236,7 @@ koji_hub_install_plugins: []
 
 # Plugins to enable, so can be a mix of built-in plugins and from koji_hub_install_plugins
 # For each plugin, there is a .conf.j2 template (empty if no config required) that will be deployed by ansible
-# Supported plugins : centmsg, fedmsg-koji-plugin, fedora-messaging, runroot_hub, sidetag_hub, kiwi
+# Supported plugins : centmsg, fedmsg-koji-plugin, fedora-messaging, runroot_hub, sidetag_hub, kiwi, message
 koji_hub_plugins_list: []
 
 # Now the plugins settings, if needed/defined
@@ -259,6 +259,12 @@ koji_hub_plugin_protonmsg_cert: my-amqp-cert.crt
 koji_hub_plugin_protonmsg_ca: my-amqp-ca.crt                      
 koji_hub_plugin_protonmsg_topic_prefix: VirtualTopic.topic
 koji_hub_plugin_protonmsg_queue_enabled: true   
+
+# message plugin (https://koji.readthedocs.io/en/latest/plugins.html#message-queue)
+koji_hub_plugin_message_max_age: 120
+koji_hub_plugin_message_item_limit: 100
+koji_hub_plugin_message_string_limit: 51200
+
 
 # Zabbix/monitoring part
 kojihub_zabbix_templates:
